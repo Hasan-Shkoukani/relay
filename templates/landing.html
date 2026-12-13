@@ -41,17 +41,19 @@
                  alt="Panoramic dental X-ray with fillings, an implant and an impacted tooth marked by the model">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <!-- the model's real detections on this image, in percent of width/height -->
-              <rect data-cls="fillings" style="--i:0;stroke:var(--fillings)" x="27.40" y="39.22" width="3.79" height="4.92"/>
-              <rect data-cls="fillings" style="--i:1;stroke:var(--fillings)" x="31.27" y="38.02" width="4.89" height="5.62"/>
-              <rect data-cls="implant"  style="--i:2;stroke:var(--implant)"  x="39.29" y="55.56" width="4.81" height="20.49"/>
-              <rect data-cls="fillings" style="--i:3;stroke:var(--fillings)" x="56.47" y="40.73" width="5.06" height="5.73"/>
-              <rect data-cls="fillings" style="--i:4;stroke:var(--fillings)" x="56.58" y="54.87" width="2.60" height="2.51"/>
-              <rect data-cls="fillings" style="--i:5;stroke:var(--fillings)" x="64.32" y="40.36" width="4.40" height="6.04"/>
-              <rect data-cls="impacted" style="--i:6;stroke:var(--impacted)" x="14.60" y="51.83" width="8.39" height="14.31"/>
+              <rect data-cls="impacted" style="--i:0;stroke:var(--impacted)" x="15.25" y="53.00" width="7.72" height="13.98"/>
+              <rect data-cls="fillings" style="--i:1;stroke:var(--fillings)" x="26.57" y="26.25" width="4.79" height="18.20"/>
+              <rect data-cls="fillings" style="--i:2;stroke:var(--fillings)" x="27.92" y="51.51" width="6.50" height="17.53"/>
+              <rect data-cls="fillings" style="--i:3;stroke:var(--fillings)" x="31.04" y="24.84" width="5.65" height="19.09"/>
+              <rect data-cls="implant" style="--i:4;stroke:var(--implant)" x="39.14" y="56.02" width="5.06" height="20.97"/>
+              <rect data-cls="fillings" style="--i:5;stroke:var(--fillings)" x="56.08" y="54.35" width="3.45" height="18.48"/>
+              <rect data-cls="fillings" style="--i:6;stroke:var(--fillings)" x="56.22" y="27.25" width="5.41" height="19.33"/>
+              <rect data-cls="fillings" style="--i:7;stroke:var(--fillings)" x="59.50" y="53.70" width="3.79" height="19.29"/>
+              <rect data-cls="fillings" style="--i:8;stroke:var(--fillings)" x="63.79" y="26.20" width="5.94" height="20.85"/>
             </svg>
           </div>
           <ul class="legend" aria-label="Highlight a finding">
-            <li><button type="button" data-cls="fillings" aria-pressed="false" style="color:var(--fillings)"><span class="swatch"></span><span style="color:var(--film-text)">Fillings</span> <span class="count">5</span></button></li>
+            <li><button type="button" data-cls="fillings" aria-pressed="false" style="color:var(--fillings)"><span class="swatch"></span><span style="color:var(--film-text)">Fillings</span> <span class="count">7</span></button></li>
             <li><button type="button" data-cls="implant" aria-pressed="false" style="color:var(--implant)"><span class="swatch"></span><span style="color:var(--film-text)">Implant</span> <span class="count">1</span></button></li>
             <li><button type="button" data-cls="impacted" aria-pressed="false" style="color:var(--impacted)"><span class="swatch"></span><span style="color:var(--film-text)">Impacted tooth</span> <span class="count">1</span></button></li>
             <li><button type="button" data-cls="cavity" aria-pressed="false" style="color:var(--cavity)"><span class="swatch"></span><span style="color:var(--film-text)">Cavity</span> <span class="count">none found</span></button></li>
@@ -59,14 +61,14 @@
         </div>
         <figcaption class="film-talk">
           <div class="q">What do you see on this X-ray?</div>
-          <div class="a">I see several dental restorations: 5 fillings, 1 implant in the lower front, and 2 crowns. The model also marked 1 impacted tooth in the lower right. No cavity was detected.
+          <div class="a">I see a panoramic dental X-ray with several dental fillings, one dental implant in the lower front jaw, and one impacted tooth in the lower right. No cavity was detected.
             <span class="film-from">From the dental detection model</span>
           </div>
           <div class="q">Is the implant something I should worry about?</div>
-          <div class="a">By itself, that finding doesn’t mean it’s a problem. If you’re having pain, swelling, looseness, or trouble biting around it, that would be worth a dental check.
-            <span class="film-from">From the dental detection model</span>
+          <div class="a">I don’t see an obvious large dark area around it, but this view is too blurry to judge implant health. Watch for pain, swelling, bleeding, loosening or a widening dark area around it, and have a dentist confirm with an exam and closer X-rays.
+            <span class="film-from">From GPT vision, with the model’s findings</span>
           </div>
-          <p class="source">Relay’s real answers on a test X-ray it had never seen, the second one trimmed for length.</p>
+          <p class="source">Relay’s real answers, using the trained detector on a sample X-ray. The second one is trimmed for length.</p>
         </figcaption>
       </figure>
     </section>

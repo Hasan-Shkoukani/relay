@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir torch torchvision --index-url https://download.py
     && pip install --no-cache-dir -r requirements.txt
 
 COPY . .
-# fetch the dental model at build time if it wasn't copied in, so the first X-ray isn't slow
+# fail the build early if the bundled detector checkpoint is missing or won't load
 RUN python -c "from dental import get_model; get_model()"
 
 RUN useradd --create-home app && chown -R app /app

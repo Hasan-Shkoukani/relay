@@ -1,5 +1,5 @@
 """End-to-end checks through the Flask app with OpenAI stubbed out (no API cost). Run: python test_app.py
-The dental model is real; set TEST_XRAY to a panoramic X-ray to include it (skipped otherwise)."""
+The dental model is real; set TEST_XRAY to a grayscale panoramic X-ray (e.g. static/samples/implant-and-fillings.jpg) to include it (skipped otherwise)."""
 import io
 import os
 from tempfile import TemporaryDirectory
@@ -48,6 +48,20 @@ def ask(c, mode, q):
     return c.post("/api/ask", json={"mode": mode, "question": q})
 
 
+def sample_pdf():
+    """A one-page PDF with text, built here so the test needs no fixture file."""
+    objs = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+            b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>"]
+    stream = b"BT /F1 14 Tf 20 100 Td (Relay sample document about dental fillings.) Tj ET"
+    objs += [b"<</Length %d>>\nstream\n%s\nendstream" % (len(stream), stream), b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    out, offs = b"%PDF-1.4\n", []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out)); out += b"%d 0 obj\n%s\nendobj\n" % (i, o)
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    return io.BytesIO(out + b"trailer<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % (len(objs) + 1, xref))
+
+
 def png(img):
     return io.BytesIO(cv2.imencode(".png", img)[1].tobytes())
 
@@ -68,7 +82,7 @@ with TemporaryDirectory() as tmp, patch.dict(os.environ, KNOWLEDGE_DB_PATH=os.pa
     assert r.status_code == 409 and r.json["reload"] is True
 
     # documents are cited by page
-    r = c.post("/api/load", data={"mode": "files", "document_file": (open("sample.pdf", "rb"), "sample.pdf")})
+    r = c.post("/api/load", data={"mode": "files", "document_file": (sample_pdf(), "sample.pdf")})
     assert r.status_code == 200 and r.json["kind"] == "document", r.json
     r = ask(c, "files", "What is this?").json
     assert r["origin"] == "document" and r["sources"][0]["label"].startswith("Page"), r
