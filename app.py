@@ -84,6 +84,12 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/evaluation", methods=["GET"])
+def evaluation():
+    from evaluation import evaluation_data
+    return render_template("evaluation.html", metrics=evaluation_data())
+
+
 @app.route("/healthz", methods=["GET"])
 def healthz():
     return jsonify(ok=True)

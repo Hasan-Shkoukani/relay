@@ -7,3 +7,4 @@ yt_dlp
 youtube-transcript-api
 python-docx
 ultralytics
+sqlite-vec==0.1.9

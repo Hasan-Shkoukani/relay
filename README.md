@@ -91,3 +91,8 @@ Details are in `report_eval/`.
 The dental model is AGPL-3.0, so offering Relay as a public service may require publishing your source.
 Sample X-rays come from Kaggle Dental Radiography (CC BY-SA 4.0) and Wikimedia Commons (CC BY-SA), resized.
 Built with Flask, Ultralytics, OpenAI, pypdfium2, python-docx, yt-dlp and youtube-transcript-api.
+
+## Persistent knowledge and evaluation
+
+- Knowledge embeddings (`knowledge.json` plus `dental_knowledge.json`) are stored in a local sqlite-vec database (`knowledge.sqlite3`, git-ignored) and only rebuilt when the files change. X-ray questions also pull in the dental knowledge entries.
+- `/evaluation` shows the saved detector comparison charts from `report_eval/dentra_training/colab_results_v2/comparison.json`.

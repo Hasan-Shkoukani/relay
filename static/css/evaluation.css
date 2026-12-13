@@ -1,0 +1,20 @@
+.evaluation { max-width: 1500px; margin: 40px auto; padding: 0 24px 60px; }
+.evaluation h1 { font-size: 2rem; }
+.evaluation h2 { margin: 40px 0 16px; }
+.evaluation p { line-height: 1.6; max-width: 1000px; }
+.chart-card { background: white; color: #222; border: 1px solid #ddd; border-radius: 8px; padding: 18px; min-width: 0; }
+.separate, .overall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.reference { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.chart-wrap { position: relative; height: 340px; }
+#combined .chart-wrap { height: 460px; }
+.evaluation button { padding: 8px 12px; margin-top: 12px; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; background: white; color: #222; }
+.table-scroll { overflow-x: auto; }
+.evaluation table { border-collapse: collapse; width: 100%; background: white; color: #222; font-size: 14px; }
+.evaluation caption { text-align: left; padding: 12px 0; }
+.evaluation th, .evaluation td { border-bottom: 1px solid #ddd; padding: 10px; text-align: right; }
+.evaluation th:first-child { text-align: left; }
+@media (max-width: 1000px) { .reference { grid-template-columns: 1fr; } }
+@media (max-width: 650px) { .separate, .overall { grid-template-columns: 1fr; } .evaluation { padding: 0 12px 30px; } }
+.reference > div { min-width: 0; }
+#combined { overflow-x: auto; }
+#combined .chart-wrap { min-width: 1000px; }

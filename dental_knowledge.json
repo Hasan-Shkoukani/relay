@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dental-fillings",
+    "class": "Fillings",
+    "text": "A dental filling restores a tooth after a dentist removes decayed tissue. Fillings can use different materials, including dental amalgam. A filling marks a restoration; it does not by itself mean that decay is currently active.",
+    "source": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "id": "dental-implant",
+    "class": "Implant",
+    "text": "Dental implants are devices surgically placed in the jaw to support artificial teeth, such as crowns, bridges or dentures. The implant body replaces a tooth root; an abutment supports the attached artificial tooth. Implant suitability and complications require assessment by a dental professional.",
+    "source": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+  },
+  {
+    "id": "dental-cavity",
+    "class": "Cavity",
+    "text": "Tooth decay (dental caries) results when acids produced by bacteria damage tooth structure. Early mineral loss can be reversed, but a cavity is permanent damage that a dentist may repair with a filling. Dentists assess decay with an examination and may use X-rays.",
+    "source": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "id": "dental-impacted",
+    "class": "Impacted Tooth",
+    "text": "An impacted wisdom tooth is blocked from emerging normally, for example by another tooth, or is partly covered by gum. Impaction can cause problems, but removal depends on dental assessment. NICE advises against routine removal of disease-free impacted third molars.",
+    "source": "https://www.nice.org.uk/guidance/ta1/chapter/1-Recommendations"
+  }
+]

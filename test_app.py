@@ -2,6 +2,8 @@
 The dental model is real; set TEST_XRAY to a panoramic X-ray to include it (skipped otherwise)."""
 import io
 import os
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import cv2
 import numpy as np
@@ -50,7 +52,7 @@ def png(img):
     return io.BytesIO(cv2.imencode(".png", img)[1].tobytes())
 
 
-with app.test_client() as c:
+with TemporaryDirectory() as tmp, patch.dict(os.environ, KNOWLEDGE_DB_PATH=os.path.join(tmp, "knowledge.sqlite3")), app.test_client() as c:
     assert c.get("/").status_code == 200 and c.get("/app").status_code == 200 and c.get("/healthz").json == {"ok": True}
 
     # knowledge: cited by entry -> web search with linked pages -> labelled general knowledge

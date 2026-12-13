@@ -6,7 +6,15 @@ model's findings) -> GPT vision looking at the image (images only), web search (
 """
 import base64
 import glob
+import hashlib
+import sqlite3
+import threading
+from pathlib import Path
+from contextlib import closing
+
+import sqlite_vec
 import json
+import logging
 import os
 import re
 import tempfile
@@ -258,19 +266,60 @@ def handleImage(image_bytes):
 
 # ---------- knowledge base ----------
 
-_kb = {"mtime": None, "source": None}
+_kb_lock = threading.Lock()
 
 
-def knowledge_source(path="knowledge.json"):
-    """knowledge.json as a source, embedded once and re-embedded only when the file changes.
-    Entries: {"id", "text", optional "source": URL shown with the citation}."""
-    mtime = os.path.getmtime(path) if os.path.exists(path) else None
-    if _kb["mtime"] != mtime or _kb["source"] is None:
-        items = json.load(open(path, encoding="utf-8")) if mtime else []
-        chunks = [{"loc": f"Knowledge base, entry {item.get('id', i)}", "href": item.get("source"),
-                   "text": item.get("text") or item.get("content") or ""} for i, item in enumerate(items, 1)]
-        _kb.update(mtime=mtime, source={"kind": "knowledge", "chunks": embed_chunks([c for c in chunks if c["text"]])})
-    return _kb["source"]
+def knowledge_source(path="knowledge.json", dental_path="dental_knowledge.json"):
+    """Persist all knowledge embeddings, including small dental collections, across restarts."""
+    paths = [Path(path), Path(dental_path)]
+    content = [p.read_bytes() if p.exists() else b"[]" for p in paths]
+    fingerprint = hashlib.sha256(EMBED_MODEL.encode() + b"".join(content)).hexdigest()
+    db_path = os.getenv("KNOWLEDGE_DB_PATH", "knowledge.sqlite3")
+    with _kb_lock, closing(sqlite3.connect(db_path, timeout=30)) as db, db:
+        db.enable_load_extension(True)
+        sqlite_vec.load(db)
+        db.enable_load_extension(False)
+        db.execute("CREATE TABLE IF NOT EXISTS kb_state (id INTEGER PRIMARY KEY, fingerprint TEXT)")
+        db.execute("CREATE TABLE IF NOT EXISTS kb_chunks (id INTEGER PRIMARY KEY, loc TEXT, href TEXT, text TEXT, dental_class TEXT, embedding BLOB)")
+        saved = db.execute("SELECT fingerprint FROM kb_state WHERE id=1").fetchone()
+        if saved != (fingerprint,):
+            chunks = []
+            for raw in content:
+                for i, item in enumerate(json.loads(raw), 1):
+                    text = item.get("text") or item.get("content") or ""
+                    if text:
+                        chunks.append((f"Knowledge base, entry {item.get('id', i)}", item.get("source"), text, item.get("class")))
+            vectors = embed([c[2] for c in chunks]) if chunks else []
+            if len(vectors) != len(chunks):
+                raise RuntimeError("Embedding count does not match knowledge entries.")
+            blobs = []
+            for vector in vectors:
+                vec = np.asarray(vector, np.float32)
+                if vec.ndim != 1 or not np.isfinite(vec).all() or np.linalg.norm(vec) == 0:
+                    raise RuntimeError("Invalid knowledge embedding.")
+                blobs.append(vec.tobytes())
+            db.execute("DELETE FROM kb_chunks")
+            db.executemany("INSERT INTO kb_chunks(loc,href,text,dental_class,embedding) VALUES (?,?,?,?,?)",
+                           [(*chunk, blob) for chunk, blob in zip(chunks, blobs)])
+            db.execute("INSERT OR REPLACE INTO kb_state VALUES (1, ?)", (fingerprint,))
+        chunks = [{"loc": loc, "href": href, "text": text} for loc, href, text in
+                  db.execute("SELECT loc,href,text FROM kb_chunks ORDER BY id")]
+    return {"kind": "knowledge", "chunks": chunks, "vector_db": db_path}
+
+
+def retrieve_knowledge(source, question, top_k=4, dental_only=False):
+    q = np.asarray(embed([question])[0], np.float32)
+    if q.ndim != 1 or not np.isfinite(q).all() or np.linalg.norm(q) == 0:
+        raise RuntimeError("Invalid question embedding.")
+    with closing(sqlite3.connect(source["vector_db"], timeout=30)) as db:
+        db.enable_load_extension(True)
+        sqlite_vec.load(db)
+        db.enable_load_extension(False)
+        # shortcut: exact vector scan suits this small KB; add an ANN index for a large corpus.
+        rows = db.execute("SELECT loc,href,text FROM kb_chunks WHERE (?=0 OR dental_class IS NOT NULL) "
+                          "ORDER BY vec_distance_cosine(embedding, ?) LIMIT ?",
+                          (int(dental_only), q.tobytes(), top_k)).fetchall()
+    return [{"loc": loc, "href": href, "text": text} for loc, href, text in rows]
 
 
 # ---------- retrieval + answers ----------
@@ -313,8 +362,11 @@ NOUN = {"document": "document", "video": "video", "photo": "image", "xray": "X-r
 
 SOURCE_PROMPT = f"""You answer questions using only the numbered excerpts provided. Each excerpt says where it comes from.
 Partial answers and reasonable inferences from the excerpts are fine. Talk to the user directly and keep it concise.
+Respect the subject explicitly named in the question. Facts about one person, institution or topic do not answer
+a question about another. If the question names a subject the excerpts do not cover, reply with exactly {NOT_FOUND}.
 Never say "excerpt" or "context"; refer to the {{noun}} instead.
 When excerpts come from the dental detection model, rely on them first; they are automated findings, not a diagnosis.
+Dental knowledge excerpts explain conditions generally; they are not findings about the uploaded image.
 The model only reports fillings, implants, cavities, impacted teeth and the few other marks it lists. It does not count
 teeth, measure anything or judge overall health, so for questions like that don't infer from its counts.
 End with one line listing the excerpt numbers you used, exactly like: SOURCES: 1, 3
@@ -365,8 +417,12 @@ def parse_cited(raw, n):
 def web_answer(question, context=""):
     """Answer from a live web search. `context` (the closest knowledge entries) resolves vague questions like
     "who is the current rector?" to the knowledge base's subject. -> (text, [{"label", "href"}]) or (None, [])."""
-    instructions = WEB_PROMPT + (f"\nThe user is asking in the context of this knowledge base; read the question in "
-                                 f"that light:\n{context}" if context else "")
+    instructions = WEB_PROMPT + ("\nThe question may be unrelated to the saved knowledge. Always respect its explicit "
+                                 "subject, including names and acronyms; never substitute the knowledge base's subject. "
+                                 "Use the optional background below only to resolve an otherwise ambiguous reference "
+                                 "such as 'the university' or 'its rector'. If an acronym remains ambiguous, ask for "
+                                 f"clarification rather than substituting another institution.\nOptional background:\n{context}"
+                                 if context else "")
     try:
         r = client.responses.create(model=CHAT_MODEL, tools=[{"type": "web_search"}], instructions=instructions, input=question)
     except Exception:
@@ -388,14 +444,21 @@ def answer(source, question):
     Order: the source itself (X-rays: the dental model) -> GPT vision (images) / web search (knowledge) -> general GPT."""
     kind = source["kind"]
     noun = NOUN[kind]
-    top = retrieve(source["chunks"], question)
+    top = (retrieve_knowledge(source, question) if source.get("vector_db")
+           else list(retrieve(source["chunks"], question)))
+    if kind == "xray":
+        try:
+            top += retrieve_knowledge(knowledge_source(), question, dental_only=True)
+        except Exception:
+            logging.getLogger(__name__).warning("Dental context unavailable; answering from loaded X-ray findings.", exc_info=True)
     if top:
         excerpts = "\n\n".join(f"[{i}] ({c['loc']})\n{c['text']}" for i, c in enumerate(top, 1))
         raw = llm(SOURCE_PROMPT.format(noun=noun), f"Question:\n{question}\n\nExcerpts:\n{excerpts}")
         if answered(raw):
             text, cited = parse_cited(raw, len(top))
             used = [top[i] for i in cited] or top[:1]
-            origin = "model" if any(c["loc"] == MODEL_LOC for c in used) else kind
+            origin = ("model" if any(c["loc"] == MODEL_LOC for c in used)
+                      else "knowledge" if all(c["loc"].startswith("Knowledge base, entry ") for c in used) else kind)
             sources = list({c["loc"]: {"label": c["loc"], "href": c["href"]} for c in used}.values())
             return {"answer": text, "origin": origin, "sources": sources}
 
