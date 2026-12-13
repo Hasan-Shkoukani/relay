@@ -1,22 +1,20 @@
 """Dental X-ray findings: the model runs first on every image, GPT is only the fallback.
 
-Model: lukasiktar11/dental-radiography-yolo26 (Hugging Face, AGPL-3.0), picked over 9 other pretrained
-models on the Kaggle dental-radiography test+valid splits (image-level F1 at conf 0.4: Fillings 0.93,
-Cavity 0.56, Impacted 0.50, Implant 0.39). Reliable for fillings, a hint for the rest.
+Model: Relay YOLO26m, trained from scratch on the Kaggle dental-radiography train split (checkpoint picked on
+validation). Image-level F1 on 73 held-out test images at conf 0.4: Fillings 0.97, Implant 0.95, Cavity 0.74,
+Impacted 0.79 (mean 0.864 vs 0.620 for the pretrained dental-radiography-yolo26). Box accuracy isn't measured.
 """
 import base64
 import os
 import threading
-import urllib.request
 from collections import defaultdict
 from functools import cache
 
 import cv2
 import numpy as np
 
-MODEL_NAME = "dental-radiography-yolo26"
-MODEL_PATH = os.getenv("DENTAL_MODEL_PATH", "models/dental-yolo26.pt")
-MODEL_URL = "https://huggingface.co/lukasiktar11/dental-radiography-yolo26/resolve/main/best.pt"
+MODEL_NAME = "relay-yolo26"
+MODEL_PATH = os.getenv("DENTAL_MODEL_PATH", "models/relay-yolo26.pt")
 CONF = float(os.getenv("DENTAL_CONF", 0.4))
 # X-rays are grayscale (saturation 0 on all 1,269 Kaggle images, 28 on a sepia-scanned one; photos measured 42-245). The model alone
 # hallucinates "implants" on colourful abstract images, so it only counts as an X-ray when it's grey too.
@@ -37,8 +35,7 @@ def get_model():
     from ultralytics import YOLO  # heavy import, only when an image actually shows up
 
     if not os.path.exists(MODEL_PATH):
-        os.makedirs(os.path.dirname(MODEL_PATH) or ".", exist_ok=True)
-        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+        raise FileNotFoundError(f"Dental checkpoint missing: {MODEL_PATH}. Restore the weights or set DENTAL_MODEL_PATH.")
     return YOLO(MODEL_PATH)
 
 

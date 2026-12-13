@@ -14,7 +14,7 @@ knowledge base, by typing or by voice. Each answer shows where it came from.
 | Video | public YouTube link under an hour | timestamp |
 | Knowledge | built in (`knowledge.json`) | the entry, or web pages searched |
 
-On X-rays, a pretrained YOLO model ([dental-radiography-yolo26](https://huggingface.co/lukasiktar11/dental-radiography-yolo26))
+On X-rays, Relay's own YOLO26m detector (`models/relay-yolo26.pt`, trained from scratch)
 runs first and draws its findings on the image. If a source can't answer, the question falls back to the next one
 (GPT vision, then web search for the knowledge tab, then general GPT knowledge, which is always labelled as such).
 
@@ -78,8 +78,7 @@ The Dockerfile builds but hasn't been run-tested. It uses one worker because sou
 
 ## How well it works
 
-On 194 X-rays from the Kaggle dataset, the detector is reliable for fillings (F1 0.93) and weak for the rest:
-cavities 0.56, impacted teeth 0.50, implants 0.39 (it misses most implants). On 20 test questions, 17 had a
+On 73 held-out Kaggle X-rays (image-level, conf 0.4) the detector scores F1 0.97 for fillings, 0.95 implants, 0.79 impacted teeth and 0.74 cavities (mean 0.864, against 0.620 for the pretrained model Relay used before). Patient-level split separation is unverified and box accuracy isn't measured. On 20 test questions, 17 had a
 supporting citation. That test was small and partly judged by Claude, so treat it as a rough guide.
 Details are in `report_eval/`.
 
@@ -101,5 +100,5 @@ Built with Flask, Ultralytics, OpenAI, pypdfium2, python-docx, yt-dlp and youtub
 
 - Knowledge embeddings (`knowledge.json` plus `dental_knowledge.json`) are stored in a local sqlite-vec database (`knowledge.sqlite3`, git-ignored) and only rebuilt when the files change. X-ray questions also pull in the dental knowledge entries.
 - `/evaluation` shows the saved detector comparison (scratch-trained YOLO26m vs pretrained YOLO26 vs pretrained RT-DETR) from `report_eval/training/colab_results_v2/comparison.json`: accuracy, precision, recall, F1, exact match and CPU latency on 73 test images. These are image-level presence scores, not box accuracy or clinical reliability.
-- Relay itself still runs the pretrained `dental-radiography-yolo26`. The scratch-trained weights are in `models/relay-yolo26.pt`; try them with `DENTAL_MODEL_PATH=models/relay-yolo26.pt`. The write-up is `docs/report/Relay-Report-Phase1-scratch.docx`.
+- Relay runs the scratch-trained weights in `models/relay-yolo26.pt` by default. The previous pretrained model is still in `models/dental-yolo26.pt`; use it with `DENTAL_MODEL_PATH=models/dental-yolo26.pt`. The write-up is `docs/report/Relay-Report-Phase1-scratch.docx`.
 - `report_eval/train_compare.py` and `colab/Relay_Train_Compare.ipynb` reproduce the comparison; `report_eval/plot_comparison.py` redraws the charts in `docs/model-results/`.

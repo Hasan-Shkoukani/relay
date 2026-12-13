@@ -230,7 +230,7 @@ def _vision(jpeg_bytes, prompt, max_tokens=500):
 
 
 DENTAL_FLAG = "DENTAL_XRAY"
-MODEL_LOC = "Dental detection model (dental-radiography-yolo26)"
+MODEL_LOC = "Dental detection model (relay-yolo26)"
 VISION_LOC = f"GPT vision ({VISION_MODEL}), describing your image"
 
 

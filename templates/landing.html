@@ -106,14 +106,15 @@
         <li><strong>General knowledge is the last resort</strong>, and it’s labelled, so you always know it didn’t come from your image.</li>
       </ol>
       <h3 class="sub-h">How far to trust the findings</h3>
-      <p>We downloaded eleven pretrained dental models, scored the seven that look for these findings on 194 panoramic X-rays none of them had seen, and kept the most accurate. Each bar shows how reliably it says whether a finding is in an image (F1 score, where 1.00 is perfect).</p>
+      <p>We trained our own detector on dental radiographs and scored it on 73 X-rays it never saw, next to two pretrained models, where it scored best (mean F1 0.86 against 0.62 and 0.60). Each bar shows how reliably it says whether a finding is in an image (F1 score, where 1.00 is perfect).</p>
       <ul class="scores">
-        <li class="score" style="--c:var(--fillings);--v:0.93"><span class="score-name"><span class="swatch"></span>Fillings</span><span class="score-bar"><span></span></span><span class="score-val">0.93</span></li>
-        <li class="score" style="--c:var(--cavity);--v:0.56"><span class="score-name"><span class="swatch"></span>Cavity</span><span class="score-bar"><span></span></span><span class="score-val">0.56</span></li>
-        <li class="score" style="--c:var(--impacted);--v:0.50"><span class="score-name"><span class="swatch"></span>Impacted tooth</span><span class="score-bar"><span></span></span><span class="score-val">0.50</span></li>
-        <li class="score" style="--c:var(--implant);--v:0.39"><span class="score-name"><span class="swatch"></span>Implant</span><span class="score-bar"><span></span></span><span class="score-val">0.39</span></li>
+        <li class="score" style="--c:var(--fillings);--v:0.97"><span class="score-name"><span class="swatch"></span>Fillings</span><span class="score-bar"><span></span></span><span class="score-val">0.97</span></li>
+        <li class="score" style="--c:var(--cavity);--v:0.74"><span class="score-name"><span class="swatch"></span>Cavity</span><span class="score-bar"><span></span></span><span class="score-val">0.74</span></li>
+        <li class="score" style="--c:var(--impacted);--v:0.79"><span class="score-name"><span class="swatch"></span>Impacted tooth</span><span class="score-bar"><span></span></span><span class="score-val">0.79</span></li>
+        <li class="score" style="--c:var(--implant);--v:0.95"><span class="score-name"><span class="swatch"></span>Implant</span><span class="score-bar"><span></span></span><span class="score-val">0.95</span></li>
       </ul>
-      <p class="caveat">Fillings are dependable. Treat cavities, impacted teeth and implants as a second look, not a verdict. Relay gives general information, not a diagnosis, so have a dentist confirm anything that matters.</p>
+      <p>These scores say whether a finding is present in the image, not that its box is placed exactly, and the test set is small. See <a href="{{ url_for('evaluation') }}">Evaluation graphs</a>.</p>
+      <p class="caveat">Fillings and implants are the most dependable. Treat cavities and impacted teeth as a second look, not a verdict. Relay gives general information, not a diagnosis, so have a dentist confirm anything that matters.</p>
     </section>
 
     <div class="closing">
@@ -123,7 +124,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>X-ray model: <a href="https://huggingface.co/lukasiktar11/dental-radiography-yolo26">dental-radiography-yolo26</a> by lukasiktar11, AGPL-3.0. Sample radiographs: <a href="https://www.kaggle.com/datasets/imtkaggleteam/dental-radiography">Dental Radiography dataset</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Orthopantomogram_showing_mesio_angular_impaction_of_third_molars.jpg">Challiyan</a> (CC BY-SA 4.0) and <a href="https://commons.wikimedia.org/wiki/File:Orthopantomogram_of_an_abscessed_tooth.jpg">O'Dea</a> (CC BY-SA 3.0) on Wikimedia Commons.</p>
+    <p>X-ray model: Relay YOLO26m, trained on the Kaggle dental radiography dataset. Compared against the pretrained <a href="https://huggingface.co/lukasiktar11/dental-radiography-yolo26">dental-radiography-yolo26</a> by lukasiktar11, AGPL-3.0. Sample radiographs: <a href="https://www.kaggle.com/datasets/imtkaggleteam/dental-radiography">Dental Radiography dataset</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Orthopantomogram_showing_mesio_angular_impaction_of_third_molars.jpg">Challiyan</a> (CC BY-SA 4.0) and <a href="https://commons.wikimedia.org/wiki/File:Orthopantomogram_of_an_abscessed_tooth.jpg">O'Dea</a> (CC BY-SA 3.0) on Wikimedia Commons.</p>
     <p>Relay gives general information and is not a medical device or a substitute for a dentist.</p>
   </footer>
 
