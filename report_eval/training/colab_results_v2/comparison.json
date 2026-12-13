@@ -1,0 +1,2587 @@
+{
+  "split": "test",
+  "images": 73,
+  "confidence": 0.4,
+  "imgsz": 640,
+  "device": "cpu",
+  "threads": 1,
+  "ultralytics": "8.4.171",
+  "torch": "2.14.1+cu130",
+  "models": {
+    "Scratch-trained YOLO26m (scratch)": {
+      "checkpoint": "/content/drive/MyDrive/RelayTraining_v2/run/weights/best.pt",
+      "sha256": "ff81b0c66de1cba0484b328fb3580064b5b318a95fe46281e07ffbc7c6aeedba",
+      "classes": {
+        "Fillings": {
+          "tp": 56,
+          "fp": 2,
+          "fn": 1,
+          "tn": 14,
+          "precision": 0.9655172413793104,
+          "recall": 0.9824561403508771,
+          "f1": 0.9739130434782609
+        },
+        "Implant": {
+          "tp": 31,
+          "fp": 3,
+          "fn": 0,
+          "tn": 39,
+          "precision": 0.9117647058823529,
+          "recall": 1.0,
+          "f1": 0.9538461538461539
+        },
+        "Cavity": {
+          "tp": 10,
+          "fp": 5,
+          "fn": 2,
+          "tn": 56,
+          "precision": 0.6666666666666666,
+          "recall": 0.8333333333333334,
+          "f1": 0.7407407407407407
+        },
+        "Impacted Tooth": {
+          "tp": 13,
+          "fp": 3,
+          "fn": 4,
+          "tn": 53,
+          "precision": 0.8125,
+          "recall": 0.7647058823529411,
+          "f1": 0.7878787878787878
+        }
+      },
+      "mean_f1": 0.8640946814859858,
+      "ms_per_image": 441.3854673014001,
+      "predictions": [
+        {
+          "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0007_jpg.rf.3699155bba57d7aecb1aa801a698ba20.jpg",
+          "truth": [
+            "Implant"
+          ],
+          "predicted": [
+            "Implant"
+          ]
+        },
+        {
+          "file": "0009_jpg.rf.957a0a16c5101765b0679e95eb9619a3.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0038_jpg.rf.e13603a0be37e61c53a3b781040ce9f7.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0053_jpg.rf.0a39e4969cb730a0e08d415d819e14d9.jpg",
+          "truth": [
+            "Cavity",
+            "Implant"
+          ],
+          "predicted": [
+            "Implant"
+          ]
+        },
+        {
+          "file": "0060_jpg.rf.f094ea29e65bf0c78188acbcbc5c8dcd.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0061_jpg.rf.3188dc5179f4b6d600459b1aeba93e87.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0074_jpg.rf.bc31f3d89ccb17453e7558a14bd6d5de.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0081_jpg.rf.b8e53bd80056c633065450a6800872b2.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0128_jpg.rf.717cd6a69102c36ff5b84b4a87c5a210.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0129_jpg.rf.aa992cd69694d8acea8ae20613465d94.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0136_jpg.rf.03e2aec8ec77594665dd1abc68d47bd3.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0139_jpg.rf.d4cd5163c13152c77c8982cf80a17a84.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0140_jpg.rf.c65d9d0adf1e201a0bbca3c2f9cf2a08.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0151_jpg.rf.5b81ded715693313866503d5a4da1639.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0156_jpg.rf.c3b593c25483534b0ad835ee21f62d59.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0161_jpg.rf.a54ad347955227c3eb7d1cfb1af9c51e.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0168_jpg.rf.99cc9d1eae8cd16603df5ca3e11e4cf4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0180_jpg.rf.f74c66bb6212781fc6e6404fffe7ab9d.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0186_jpg.rf.bce5a4ca22bfadf46df9667fdef8638d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0206_jpg.rf.b982c8b0f8d6d230c1b685f125ab7140.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0210_jpg.rf.96b70d0bcab51f3af08bb857b4231fa8.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0213_jpg.rf.6304d5ebe5f8c87c3a8ed5495cc2bd58.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0215_jpg.rf.ae6fc0091ff7dab5bf8eab5a2ada7272.jpg",
+          "truth": [
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0239_jpg.rf.1e1cbd283aab8fb5c4b9822c5970d3ed.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0246_jpg.rf.653968dbb7a7ed4af2e12a5cca61d0e8.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0273_jpg.rf.b74071d5766afa414178c51aeefc1e9d.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0277_jpg.rf.5ce1f22a0e596c40a1e0f0d901a42f73.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0298_jpg.rf.ecc80db88bce7954304f746c8536ad1f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0305_jpg.rf.36d82670c3421c0004a468fe4047f470.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0323_jpg.rf.2bd124050fdcb8c212a28a98519b6f5c.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0331_jpg.rf.d01aba9b21d057dd19c47f3188df8f68.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0339_jpg.rf.a01899bc5db14b320b43706ed57c67cb.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0368_jpg.rf.ae4c80bc75e51300b4de70922bf5e637.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0370_jpg.rf.32e17da21801c80dd1f2a517e4e8c0e1.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0403_jpg.rf.ba4274213b37ecd7b0bbd731d1eab084.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0407_jpg.rf.bbc905ad2322cd6b2a5f27c5e14571cd.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0428_jpg.rf.314f2ee0551f5c46c3b5fbb7b3b4026e.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0445_jpg.rf.c1b87e7bf4165d062bf6dcfbb56f2c18.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0480_jpg.rf.2c77b1e834ef71e71673f1ff1dcc0c2d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0485_jpg.rf.09576812fc790cab5da2f6a5ceafe25f.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0507_jpg.rf.07ca548c6eb4f61c76f1629e7bc26fa4.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0515_jpg.rf.8ff9c1348b7bbea5171159da2f241b71.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0529_jpg.rf.d3cb17dddc3e9efd85e48c386feca1f2.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0538_jpg.rf.3aa73262a625104b61fa05c176d468fc.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0545_jpg.rf.72449d9f3ad7aebeff3a4351bce2dd6e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0554_jpg.rf.1269175f2171b29dd820f6bc9648f31e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0564_jpg.rf.e086c7720a4a7be9d64b43c8588fd24a.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0610_jpg.rf.e2363fe0054fb51097cc2b6562011673.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0623_jpg.rf.2dd72a2fd2469a4ce080214c3d30f318.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0641_jpg.rf.b40d29cb838c0bbe0bcf079f35ede7ce.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0649_jpg.rf.b7d1c07a5deeb45e8fa8a2a076f504fd.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0668_jpg.rf.dccdcdd1ee027d2b11f9518e3d26d82f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0669_jpg.rf.f1e2059357f8ba42a2c88434285180de.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0688_jpg.rf.152fb99de9e0af07c5546e20e966b140.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0700_jpg.rf.1cf7f2dd7c9cd0a65b6213009e8cc43d.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0724_jpg.rf.ad2c320086d82168e84b8576910ce244.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0747_jpg.rf.a11fa53901a855b4003f8dc5a71532c7.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0750_jpg.rf.52761b15b0cc29d4193f20bca8abf978.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0762_jpg.rf.65fd543f0d87cc9d38dc1968abb4d2c7.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0794_jpg.rf.cc0c4ed7311e57db7eb6aa95d0dcbe47.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0814_jpg.rf.9da25d065869dffe1c6843dd2b8feb52.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0846_jpg.rf.21922087f9d9ce3b24ba1f2f3557ce5e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0890_jpg.rf.63a002852dc3ca1c77006ac5c4421e90.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0898_jpg.rf.df4ec6f79f149df99ada80674fab2c0a.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0905_jpg.rf.93c5b0e9d232f394f6cedf1c8f3879f4.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0906_jpg.rf.733b4ff98bf8afd4ea6aa34d17051fd4.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0929_jpg.rf.af9ae76db4cde136794162d06c9da6a3.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0936_jpg.rf.8243a9dd5334cd97eea92b8d4a59439e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0967_jpg.rf.fde2e9d5ec9cb179161647bd31c61b23.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0976_jpg.rf.83d1e5e77aacc0d1c648682aa54ecd06.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0999_jpg.rf.b3bbb1292154fe7bf750bdb9e56f7cd4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        }
+      ]
+    },
+    "A pretrained YOLO26": {
+      "checkpoint": "/content/relay/models/dental-yolo26.pt",
+      "sha256": "16b3f155dfeb8a8d65c4c036aa4078eadc0ef3fc148379e0bbc312f00bdf1c09",
+      "classes": {
+        "Fillings": {
+          "tp": 55,
+          "fp": 5,
+          "fn": 2,
+          "tn": 11,
+          "precision": 0.9166666666666666,
+          "recall": 0.9649122807017544,
+          "f1": 0.9401709401709402
+        },
+        "Implant": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 22,
+          "tn": 40,
+          "precision": 0.8181818181818182,
+          "recall": 0.2903225806451613,
+          "f1": 0.42857142857142855
+        },
+        "Cavity": {
+          "tp": 7,
+          "fp": 6,
+          "fn": 5,
+          "tn": 55,
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1": 0.56
+        },
+        "Impacted Tooth": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 9,
+          "tn": 52,
+          "precision": 0.6666666666666666,
+          "recall": 0.47058823529411764,
+          "f1": 0.5517241379310345
+        }
+      },
+      "mean_f1": 0.6201166266683508,
+      "ms_per_image": 430.9860005343132,
+      "predictions": [
+        {
+          "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0007_jpg.rf.3699155bba57d7aecb1aa801a698ba20.jpg",
+          "truth": [
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0009_jpg.rf.957a0a16c5101765b0679e95eb9619a3.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0038_jpg.rf.e13603a0be37e61c53a3b781040ce9f7.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0053_jpg.rf.0a39e4969cb730a0e08d415d819e14d9.jpg",
+          "truth": [
+            "Cavity",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0060_jpg.rf.f094ea29e65bf0c78188acbcbc5c8dcd.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0061_jpg.rf.3188dc5179f4b6d600459b1aeba93e87.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0074_jpg.rf.bc31f3d89ccb17453e7558a14bd6d5de.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0081_jpg.rf.b8e53bd80056c633065450a6800872b2.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0128_jpg.rf.717cd6a69102c36ff5b84b4a87c5a210.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0129_jpg.rf.aa992cd69694d8acea8ae20613465d94.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0136_jpg.rf.03e2aec8ec77594665dd1abc68d47bd3.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0139_jpg.rf.d4cd5163c13152c77c8982cf80a17a84.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0140_jpg.rf.c65d9d0adf1e201a0bbca3c2f9cf2a08.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0151_jpg.rf.5b81ded715693313866503d5a4da1639.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0156_jpg.rf.c3b593c25483534b0ad835ee21f62d59.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0161_jpg.rf.a54ad347955227c3eb7d1cfb1af9c51e.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0168_jpg.rf.99cc9d1eae8cd16603df5ca3e11e4cf4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0180_jpg.rf.f74c66bb6212781fc6e6404fffe7ab9d.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0186_jpg.rf.bce5a4ca22bfadf46df9667fdef8638d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0206_jpg.rf.b982c8b0f8d6d230c1b685f125ab7140.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0210_jpg.rf.96b70d0bcab51f3af08bb857b4231fa8.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0213_jpg.rf.6304d5ebe5f8c87c3a8ed5495cc2bd58.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0215_jpg.rf.ae6fc0091ff7dab5bf8eab5a2ada7272.jpg",
+          "truth": [
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0239_jpg.rf.1e1cbd283aab8fb5c4b9822c5970d3ed.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0246_jpg.rf.653968dbb7a7ed4af2e12a5cca61d0e8.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0273_jpg.rf.b74071d5766afa414178c51aeefc1e9d.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0277_jpg.rf.5ce1f22a0e596c40a1e0f0d901a42f73.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0298_jpg.rf.ecc80db88bce7954304f746c8536ad1f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0305_jpg.rf.36d82670c3421c0004a468fe4047f470.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0323_jpg.rf.2bd124050fdcb8c212a28a98519b6f5c.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0331_jpg.rf.d01aba9b21d057dd19c47f3188df8f68.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0339_jpg.rf.a01899bc5db14b320b43706ed57c67cb.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0368_jpg.rf.ae4c80bc75e51300b4de70922bf5e637.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0370_jpg.rf.32e17da21801c80dd1f2a517e4e8c0e1.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0403_jpg.rf.ba4274213b37ecd7b0bbd731d1eab084.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0407_jpg.rf.bbc905ad2322cd6b2a5f27c5e14571cd.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0428_jpg.rf.314f2ee0551f5c46c3b5fbb7b3b4026e.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0445_jpg.rf.c1b87e7bf4165d062bf6dcfbb56f2c18.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0480_jpg.rf.2c77b1e834ef71e71673f1ff1dcc0c2d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0485_jpg.rf.09576812fc790cab5da2f6a5ceafe25f.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0507_jpg.rf.07ca548c6eb4f61c76f1629e7bc26fa4.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0515_jpg.rf.8ff9c1348b7bbea5171159da2f241b71.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0529_jpg.rf.d3cb17dddc3e9efd85e48c386feca1f2.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0538_jpg.rf.3aa73262a625104b61fa05c176d468fc.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": []
+        },
+        {
+          "file": "0545_jpg.rf.72449d9f3ad7aebeff3a4351bce2dd6e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0554_jpg.rf.1269175f2171b29dd820f6bc9648f31e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0564_jpg.rf.e086c7720a4a7be9d64b43c8588fd24a.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0610_jpg.rf.e2363fe0054fb51097cc2b6562011673.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0623_jpg.rf.2dd72a2fd2469a4ce080214c3d30f318.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0641_jpg.rf.b40d29cb838c0bbe0bcf079f35ede7ce.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0649_jpg.rf.b7d1c07a5deeb45e8fa8a2a076f504fd.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0668_jpg.rf.dccdcdd1ee027d2b11f9518e3d26d82f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0669_jpg.rf.f1e2059357f8ba42a2c88434285180de.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0688_jpg.rf.152fb99de9e0af07c5546e20e966b140.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment",
+            "Root Piece",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0700_jpg.rf.1cf7f2dd7c9cd0a65b6213009e8cc43d.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0724_jpg.rf.ad2c320086d82168e84b8576910ce244.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0747_jpg.rf.a11fa53901a855b4003f8dc5a71532c7.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0750_jpg.rf.52761b15b0cc29d4193f20bca8abf978.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0762_jpg.rf.65fd543f0d87cc9d38dc1968abb4d2c7.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0794_jpg.rf.cc0c4ed7311e57db7eb6aa95d0dcbe47.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0814_jpg.rf.9da25d065869dffe1c6843dd2b8feb52.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0846_jpg.rf.21922087f9d9ce3b24ba1f2f3557ce5e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Retained root",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0890_jpg.rf.63a002852dc3ca1c77006ac5c4421e90.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0898_jpg.rf.df4ec6f79f149df99ada80674fab2c0a.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0905_jpg.rf.93c5b0e9d232f394f6cedf1c8f3879f4.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0906_jpg.rf.733b4ff98bf8afd4ea6aa34d17051fd4.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0929_jpg.rf.af9ae76db4cde136794162d06c9da6a3.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Periapical lesion"
+          ]
+        },
+        {
+          "file": "0936_jpg.rf.8243a9dd5334cd97eea92b8d4a59439e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0967_jpg.rf.fde2e9d5ec9cb179161647bd31c61b23.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0976_jpg.rf.83d1e5e77aacc0d1c648682aa54ecd06.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0999_jpg.rf.b3bbb1292154fe7bf750bdb9e56f7cd4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        }
+      ]
+    },
+    "B pretrained RT-DETR": {
+      "checkpoint": "/content/relay/models/dental-radiography-rt-detr.pt",
+      "sha256": "39534c8396078f0b567efbe0909f8e7e1a22d48b38e88c9e56fd1ddb180fe566",
+      "classes": {
+        "Fillings": {
+          "tp": 55,
+          "fp": 7,
+          "fn": 2,
+          "tn": 9,
+          "precision": 0.8870967741935484,
+          "recall": 0.9649122807017544,
+          "f1": 0.9243697478991597
+        },
+        "Implant": {
+          "tp": 10,
+          "fp": 3,
+          "fn": 21,
+          "tn": 39,
+          "precision": 0.7692307692307693,
+          "recall": 0.3225806451612903,
+          "f1": 0.45454545454545453
+        },
+        "Cavity": {
+          "tp": 7,
+          "fp": 20,
+          "fn": 5,
+          "tn": 41,
+          "precision": 0.25925925925925924,
+          "recall": 0.5833333333333334,
+          "f1": 0.358974358974359
+        },
+        "Impacted Tooth": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 6,
+          "tn": 50,
+          "precision": 0.6470588235294118,
+          "recall": 0.6470588235294118,
+          "f1": 0.6470588235294118
+        }
+      },
+      "mean_f1": 0.5962370962370962,
+      "ms_per_image": 1322.3032243972677,
+      "predictions": [
+        {
+          "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Fillings",
+            "Missing teeth"
+          ]
+        },
+        {
+          "file": "0007_jpg.rf.3699155bba57d7aecb1aa801a698ba20.jpg",
+          "truth": [
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0009_jpg.rf.957a0a16c5101765b0679e95eb9619a3.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0038_jpg.rf.e13603a0be37e61c53a3b781040ce9f7.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Missing teeth",
+            "Retained root",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0053_jpg.rf.0a39e4969cb730a0e08d415d819e14d9.jpg",
+          "truth": [
+            "Cavity",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Fillings",
+            "Root Canal Treatment",
+            "Root Piece",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0060_jpg.rf.f094ea29e65bf0c78188acbcbc5c8dcd.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0061_jpg.rf.3188dc5179f4b6d600459b1aeba93e87.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0074_jpg.rf.bc31f3d89ccb17453e7558a14bd6d5de.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0081_jpg.rf.b8e53bd80056c633065450a6800872b2.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0128_jpg.rf.717cd6a69102c36ff5b84b4a87c5a210.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0129_jpg.rf.aa992cd69694d8acea8ae20613465d94.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Fillings",
+            "Missing teeth",
+            "Root Canal Treatment",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0136_jpg.rf.03e2aec8ec77594665dd1abc68d47bd3.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment",
+            "gingival former"
+          ]
+        },
+        {
+          "file": "0139_jpg.rf.d4cd5163c13152c77c8982cf80a17a84.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0140_jpg.rf.c65d9d0adf1e201a0bbca3c2f9cf2a08.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0151_jpg.rf.5b81ded715693313866503d5a4da1639.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Cavity"
+          ]
+        },
+        {
+          "file": "0156_jpg.rf.c3b593c25483534b0ad835ee21f62d59.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Missing teeth",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0161_jpg.rf.a54ad347955227c3eb7d1cfb1af9c51e.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Retained root",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0168_jpg.rf.99cc9d1eae8cd16603df5ca3e11e4cf4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0180_jpg.rf.f74c66bb6212781fc6e6404fffe7ab9d.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Periapical lesion",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0186_jpg.rf.bce5a4ca22bfadf46df9667fdef8638d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Periapical lesion",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0206_jpg.rf.b982c8b0f8d6d230c1b685f125ab7140.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0210_jpg.rf.96b70d0bcab51f3af08bb857b4231fa8.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Missing teeth"
+          ]
+        },
+        {
+          "file": "0213_jpg.rf.6304d5ebe5f8c87c3a8ed5495cc2bd58.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0215_jpg.rf.ae6fc0091ff7dab5bf8eab5a2ada7272.jpg",
+          "truth": [
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0239_jpg.rf.1e1cbd283aab8fb5c4b9822c5970d3ed.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0246_jpg.rf.653968dbb7a7ed4af2e12a5cca61d0e8.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0273_jpg.rf.b74071d5766afa414178c51aeefc1e9d.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0277_jpg.rf.5ce1f22a0e596c40a1e0f0d901a42f73.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0298_jpg.rf.ecc80db88bce7954304f746c8536ad1f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0305_jpg.rf.36d82670c3421c0004a468fe4047f470.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0323_jpg.rf.2bd124050fdcb8c212a28a98519b6f5c.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Missing teeth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0331_jpg.rf.d01aba9b21d057dd19c47f3188df8f68.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0339_jpg.rf.a01899bc5db14b320b43706ed57c67cb.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0368_jpg.rf.ae4c80bc75e51300b4de70922bf5e637.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Impacted Tooth",
+            "Root Canal Treatment",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0370_jpg.rf.32e17da21801c80dd1f2a517e4e8c0e1.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0403_jpg.rf.ba4274213b37ecd7b0bbd731d1eab084.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0407_jpg.rf.bbc905ad2322cd6b2a5f27c5e14571cd.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0428_jpg.rf.314f2ee0551f5c46c3b5fbb7b3b4026e.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Fillings",
+            "Periapical lesion",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0445_jpg.rf.c1b87e7bf4165d062bf6dcfbb56f2c18.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0480_jpg.rf.2c77b1e834ef71e71673f1ff1dcc0c2d.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0485_jpg.rf.09576812fc790cab5da2f6a5ceafe25f.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Fillings",
+            "Missing teeth",
+            "Retained root",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0507_jpg.rf.07ca548c6eb4f61c76f1629e7bc26fa4.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Missing teeth",
+            "Periapical lesion",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0515_jpg.rf.8ff9c1348b7bbea5171159da2f241b71.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Fillings",
+            "Missing teeth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0529_jpg.rf.d3cb17dddc3e9efd85e48c386feca1f2.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0538_jpg.rf.3aa73262a625104b61fa05c176d468fc.jpg",
+          "truth": [
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0545_jpg.rf.72449d9f3ad7aebeff3a4351bce2dd6e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0554_jpg.rf.1269175f2171b29dd820f6bc9648f31e.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings",
+            "Impacted Tooth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0564_jpg.rf.e086c7720a4a7be9d64b43c8588fd24a.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0610_jpg.rf.e2363fe0054fb51097cc2b6562011673.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Missing teeth"
+          ]
+        },
+        {
+          "file": "0623_jpg.rf.2dd72a2fd2469a4ce080214c3d30f318.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Impacted Tooth",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0641_jpg.rf.b40d29cb838c0bbe0bcf079f35ede7ce.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth",
+            "Periapical lesion"
+          ]
+        },
+        {
+          "file": "0649_jpg.rf.b7d1c07a5deeb45e8fa8a2a076f504fd.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0668_jpg.rf.dccdcdd1ee027d2b11f9518e3d26d82f.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Missing teeth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0669_jpg.rf.f1e2059357f8ba42a2c88434285180de.jpg",
+          "truth": [
+            "Cavity"
+          ],
+          "predicted": [
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0688_jpg.rf.152fb99de9e0af07c5546e20e966b140.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment",
+            "Root Piece",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0700_jpg.rf.1cf7f2dd7c9cd0a65b6213009e8cc43d.jpg",
+          "truth": [
+            "Cavity",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Impacted Tooth",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0724_jpg.rf.ad2c320086d82168e84b8576910ce244.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        },
+        {
+          "file": "0747_jpg.rf.a11fa53901a855b4003f8dc5a71532c7.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Implant"
+          ]
+        },
+        {
+          "file": "0750_jpg.rf.52761b15b0cc29d4193f20bca8abf978.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Missing teeth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0762_jpg.rf.65fd543f0d87cc9d38dc1968abb4d2c7.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0794_jpg.rf.cc0c4ed7311e57db7eb6aa95d0dcbe47.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Periapical lesion",
+            "Root Canal Treatment",
+            "post - core"
+          ]
+        },
+        {
+          "file": "0814_jpg.rf.9da25d065869dffe1c6843dd2b8feb52.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Missing teeth"
+          ]
+        },
+        {
+          "file": "0846_jpg.rf.21922087f9d9ce3b24ba1f2f3557ce5e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Fillings",
+            "Retained root",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0890_jpg.rf.63a002852dc3ca1c77006ac5c4421e90.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0898_jpg.rf.df4ec6f79f149df99ada80674fab2c0a.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Missing teeth",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0905_jpg.rf.93c5b0e9d232f394f6cedf1c8f3879f4.jpg",
+          "truth": [
+            "Cavity",
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Implant",
+            "Missing teeth",
+            "Retained root",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0906_jpg.rf.733b4ff98bf8afd4ea6aa34d17051fd4.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0929_jpg.rf.af9ae76db4cde136794162d06c9da6a3.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Periapical lesion"
+          ]
+        },
+        {
+          "file": "0936_jpg.rf.8243a9dd5334cd97eea92b8d4a59439e.jpg",
+          "truth": [
+            "Fillings",
+            "Impacted Tooth"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Impacted Tooth"
+          ]
+        },
+        {
+          "file": "0967_jpg.rf.fde2e9d5ec9cb179161647bd31c61b23.jpg",
+          "truth": [
+            "Fillings",
+            "Implant"
+          ],
+          "predicted": [
+            "Bone Loss",
+            "Crown",
+            "Fillings",
+            "Root Canal Treatment"
+          ]
+        },
+        {
+          "file": "0976_jpg.rf.83d1e5e77aacc0d1c648682aa54ecd06.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Cavity",
+            "Fillings",
+            "Missing teeth",
+            "Root Piece"
+          ]
+        },
+        {
+          "file": "0999_jpg.rf.b3bbb1292154fe7bf750bdb9e56f7cd4.jpg",
+          "truth": [
+            "Fillings"
+          ],
+          "predicted": [
+            "Fillings"
+          ]
+        }
+      ]
+    }
+  }
+}

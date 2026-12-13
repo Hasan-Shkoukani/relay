@@ -1,0 +1,4 @@
+dataset/
+run/
+attempt_*/
+*.log

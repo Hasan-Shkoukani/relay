@@ -24,6 +24,7 @@ XRAY_MAX_SATURATION = float(os.getenv("XRAY_MAX_SATURATION", 35))
 
 # model class -> the 4 classes this project is about, with the colours used on the site (BGR for OpenCV)
 FOCUS = {"Filling": "Fillings", "Implant": "Implant", "Caries": "Cavity", "impacted tooth": "Impacted Tooth"}
+FOCUS.update({name: name for name in FOCUS.values()})
 COLORS = {"Fillings": (240, 195, 108), "Implant": (78, 193, 242), "Cavity": (92, 106, 240), "Impacted Tooth": (245, 151, 181)}
 OTHER_COLOR = (171, 165, 154)
 
@@ -83,7 +84,7 @@ def summarize(dets):
     for d in dets:
         groups[d["cls"]].append(d)
     findings, lines = [], [f"Dental X-ray findings from the {MODEL_NAME} detection model (automated, not a diagnosis):"]
-    for cls in FOCUS.values():
+    for cls in dict.fromkeys(FOCUS.values()):
         found = groups.get(cls, [])
         places = ", ".join(sorted({d["where"] for d in found}))
         confs = [d["conf"] for d in found]

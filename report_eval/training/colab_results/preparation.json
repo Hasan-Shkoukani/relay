@@ -1,0 +1,39 @@
+{
+  "images": {
+    "train": 1075,
+    "valid": 121,
+    "test": 73
+  },
+  "skipped_zero_area_training_boxes": [
+    {
+      "filename": "0974_jpg.rf.ff31d35aecfa18f7a3bb61736cb40dcf.jpg",
+      "width": "512",
+      "height": "256",
+      "class": "Fillings",
+      "xmin": "374",
+      "ymin": "117",
+      "xmax": "376",
+      "ymax": "117"
+    },
+    {
+      "filename": "0974_jpg.rf.08aa86b32941f04af43189a63b4f6683.jpg",
+      "width": "512",
+      "height": "256",
+      "class": "Fillings",
+      "xmin": "136",
+      "ymin": "139",
+      "xmax": "138",
+      "ymax": "139"
+    },
+    {
+      "filename": "0974_jpg.rf.1106191cfb2fa2d640fa75593eeb8122.jpg",
+      "width": "512",
+      "height": "256",
+      "class": "Fillings",
+      "xmin": "136",
+      "ymin": "117",
+      "xmax": "138",
+      "ymax": "117"
+    }
+  ]
+}

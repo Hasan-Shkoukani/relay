@@ -1,0 +1,222 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "mean_f1": 0.008333333333333333,
+      "classes": {
+        "Fillings": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 97,
+          "tn": 24,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Implant": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 58,
+          "tn": 62,
+          "precision": 1.0,
+          "recall": 0.01694915254237288,
+          "f1": 0.03333333333333333
+        },
+        "Cavity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 98,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Impacted Tooth": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 25,
+          "tn": 96,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "target_reached": false
+    },
+    {
+      "epoch": 2,
+      "mean_f1": 0.3829449613077124,
+      "classes": {
+        "Fillings": {
+          "tp": 54,
+          "fp": 8,
+          "fn": 43,
+          "tn": 16,
+          "precision": 0.8709677419354839,
+          "recall": 0.5567010309278351,
+          "f1": 0.6792452830188679
+        },
+        "Implant": {
+          "tp": 33,
+          "fp": 1,
+          "fn": 26,
+          "tn": 61,
+          "precision": 0.9705882352941176,
+          "recall": 0.559322033898305,
+          "f1": 0.7096774193548387
+        },
+        "Cavity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 98,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Impacted Tooth": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 23,
+          "tn": 95,
+          "precision": 0.6666666666666666,
+          "recall": 0.08,
+          "f1": 0.14285714285714285
+        }
+      },
+      "target_reached": false
+    },
+    {
+      "epoch": 3,
+      "mean_f1": 0.34733649421280155,
+      "classes": {
+        "Fillings": {
+          "tp": 41,
+          "fp": 4,
+          "fn": 56,
+          "tn": 20,
+          "precision": 0.9111111111111111,
+          "recall": 0.422680412371134,
+          "f1": 0.5774647887323944
+        },
+        "Implant": {
+          "tp": 41,
+          "fp": 1,
+          "fn": 18,
+          "tn": 61,
+          "precision": 0.9761904761904762,
+          "recall": 0.6949152542372882,
+          "f1": 0.8118811881188119
+        },
+        "Cavity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 98,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Impacted Tooth": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 25,
+          "tn": 96,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "target_reached": false
+    },
+    {
+      "epoch": 4,
+      "mean_f1": 0.43607645078233315,
+      "classes": {
+        "Fillings": {
+          "tp": 90,
+          "fp": 17,
+          "fn": 7,
+          "tn": 7,
+          "precision": 0.8411214953271028,
+          "recall": 0.9278350515463918,
+          "f1": 0.8823529411764706
+        },
+        "Implant": {
+          "tp": 39,
+          "fp": 1,
+          "fn": 20,
+          "tn": 61,
+          "precision": 0.975,
+          "recall": 0.6610169491525424,
+          "f1": 0.7878787878787878
+        },
+        "Cavity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 98,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Impacted Tooth": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 24,
+          "tn": 95,
+          "precision": 0.5,
+          "recall": 0.04,
+          "f1": 0.07407407407407407
+        }
+      },
+      "target_reached": false
+    },
+    {
+      "epoch": 5,
+      "mean_f1": 0.5922907120039244,
+      "classes": {
+        "Fillings": {
+          "tp": 66,
+          "fp": 3,
+          "fn": 31,
+          "tn": 21,
+          "precision": 0.9565217391304348,
+          "recall": 0.6804123711340206,
+          "f1": 0.7951807228915663
+        },
+        "Implant": {
+          "tp": 51,
+          "fp": 4,
+          "fn": 8,
+          "tn": 58,
+          "precision": 0.9272727272727272,
+          "recall": 0.864406779661017,
+          "f1": 0.8947368421052632
+        },
+        "Cavity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 98,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Impacted Tooth": {
+          "tp": 18,
+          "fp": 10,
+          "fn": 7,
+          "tn": 86,
+          "precision": 0.6428571428571429,
+          "recall": 0.72,
+          "f1": 0.6792452830188679
+        }
+      },
+      "target_reached": true
+    }
+  ],
+  "baseline_mean_f1": 0.5812051038969047,
+  "gap": 0.05,
+  "target_mean_f1": 0.5312051038969047
+}

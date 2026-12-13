@@ -8,7 +8,7 @@ import cv2
 import dental
 
 DS = os.path.expanduser("~/.cache/dental-eval/ds")
-CLASSES = list(dental.FOCUS.values())  # Fillings, Implant, Cavity, Impacted Tooth
+CLASSES = list(dict.fromkeys(dental.FOCUS.values()))  # Fillings, Implant, Cavity, Impacted Tooth
 rows = []
 for split in ("test", "valid"):
     gt = defaultdict(lambda: defaultdict(list))

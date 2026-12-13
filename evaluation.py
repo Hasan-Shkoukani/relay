@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-REPORT = Path(__file__).parent / 'report_eval/dentra_training/colab_results_v2/comparison.json'
+REPORT = Path(__file__).parent / 'report_eval/training/colab_results_v2/comparison.json'
 
 
 def evaluation_data():

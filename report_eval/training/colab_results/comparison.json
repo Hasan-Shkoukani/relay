@@ -8,49 +8,49 @@
   "ultralytics": "8.4.171",
   "torch": "2.14.1+cu130",
   "models": {
-    "Dentra YOLO26m (scratch)": {
-      "checkpoint": "/content/drive/MyDrive/DentraTraining_v2/run/weights/best.pt",
-      "sha256": "ff81b0c66de1cba0484b328fb3580064b5b318a95fe46281e07ffbc7c6aeedba",
+    "Scratch-trained YOLO26m (scratch)": {
+      "checkpoint": "/content/drive/MyDrive/RelayTraining/run/weights/best_presence.pt",
+      "sha256": "94986352ef7faae7e9689331ce0f4ef88c681475a2ffc0a125387cb78d1539c3",
       "classes": {
         "Fillings": {
-          "tp": 56,
-          "fp": 2,
-          "fn": 1,
-          "tn": 14,
-          "precision": 0.9655172413793104,
-          "recall": 0.9824561403508771,
-          "f1": 0.9739130434782609
+          "tp": 36,
+          "fp": 0,
+          "fn": 21,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 0.631578947368421,
+          "f1": 0.7741935483870968
         },
         "Implant": {
-          "tp": 31,
-          "fp": 3,
-          "fn": 0,
-          "tn": 39,
-          "precision": 0.9117647058823529,
-          "recall": 1.0,
-          "f1": 0.9538461538461539
+          "tp": 27,
+          "fp": 4,
+          "fn": 4,
+          "tn": 38,
+          "precision": 0.8709677419354839,
+          "recall": 0.8709677419354839,
+          "f1": 0.8709677419354839
         },
         "Cavity": {
-          "tp": 10,
-          "fp": 5,
-          "fn": 2,
-          "tn": 56,
-          "precision": 0.6666666666666666,
-          "recall": 0.8333333333333334,
-          "f1": 0.7407407407407407
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "tn": 61,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
         },
         "Impacted Tooth": {
-          "tp": 13,
-          "fp": 3,
-          "fn": 4,
-          "tn": 53,
-          "precision": 0.8125,
-          "recall": 0.7647058823529411,
-          "f1": 0.7878787878787878
+          "tp": 12,
+          "fp": 4,
+          "fn": 5,
+          "tn": 52,
+          "precision": 0.75,
+          "recall": 0.7058823529411765,
+          "f1": 0.7272727272727273
         }
       },
-      "mean_f1": 0.8640946814859858,
-      "ms_per_image": 441.3854673014001,
+      "mean_f1": 0.593108504398827,
+      "ms_per_image": 509.6848775068519,
       "predictions": [
         {
           "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",
@@ -66,9 +66,7 @@
           "truth": [
             "Implant"
           ],
-          "predicted": [
-            "Implant"
-          ]
+          "predicted": []
         },
         {
           "file": "0009_jpg.rf.957a0a16c5101765b0679e95eb9619a3.jpg",
@@ -76,10 +74,7 @@
             "Cavity",
             "Impacted Tooth"
           ],
-          "predicted": [
-            "Cavity",
-            "Impacted Tooth"
-          ]
+          "predicted": []
         },
         {
           "file": "0038_jpg.rf.e13603a0be37e61c53a3b781040ce9f7.jpg",
@@ -90,8 +85,6 @@
             "Implant"
           ],
           "predicted": [
-            "Cavity",
-            "Fillings",
             "Implant"
           ]
         },
@@ -101,9 +94,7 @@
             "Cavity",
             "Implant"
           ],
-          "predicted": [
-            "Implant"
-          ]
+          "predicted": []
         },
         {
           "file": "0060_jpg.rf.f094ea29e65bf0c78188acbcbc5c8dcd.jpg",
@@ -111,7 +102,6 @@
             "Impacted Tooth"
           ],
           "predicted": [
-            "Cavity",
             "Impacted Tooth"
           ]
         },
@@ -131,7 +121,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -140,9 +129,7 @@
           "truth": [
             "Cavity"
           ],
-          "predicted": [
-            "Cavity"
-          ]
+          "predicted": []
         },
         {
           "file": "0095_jpg.rf.d7773e0afb13f54a3e6244079b483ab2.jpg",
@@ -161,10 +148,7 @@
             "Cavity",
             "Fillings"
           ],
-          "predicted": [
-            "Cavity",
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0129_jpg.rf.aa992cd69694d8acea8ae20613465d94.jpg",
@@ -173,7 +157,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -214,7 +197,7 @@
             "Cavity"
           ],
           "predicted": [
-            "Cavity"
+            "Impacted Tooth"
           ]
         },
         {
@@ -224,7 +207,6 @@
             "Implant"
           ],
           "predicted": [
-            "Cavity",
             "Fillings",
             "Implant"
           ]
@@ -235,7 +217,7 @@
             "Impacted Tooth"
           ],
           "predicted": [
-            "Cavity"
+            "Impacted Tooth"
           ]
         },
         {
@@ -243,9 +225,7 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0180_jpg.rf.f74c66bb6212781fc6e6404fffe7ab9d.jpg",
@@ -253,11 +233,7 @@
             "Cavity",
             "Fillings"
           ],
-          "predicted": [
-            "Cavity",
-            "Fillings",
-            "Impacted Tooth"
-          ]
+          "predicted": []
         },
         {
           "file": "0186_jpg.rf.bce5a4ca22bfadf46df9667fdef8638d.jpg",
@@ -276,8 +252,7 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
-            "Implant"
+            "Fillings"
           ]
         },
         {
@@ -307,7 +282,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Impacted Tooth",
             "Implant"
           ]
@@ -329,9 +303,7 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0273_jpg.rf.b74071d5766afa414178c51aeefc1e9d.jpg",
@@ -339,9 +311,7 @@
             "Fillings",
             "Impacted Tooth"
           ],
-          "predicted": [
-            "Impacted Tooth"
-          ]
+          "predicted": []
         },
         {
           "file": "0277_jpg.rf.5ce1f22a0e596c40a1e0f0d901a42f73.jpg",
@@ -350,7 +320,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -371,7 +340,7 @@
             "Fillings"
           ],
           "predicted": [
-            "Fillings"
+            "Impacted Tooth"
           ]
         },
         {
@@ -391,10 +360,7 @@
             "Fillings",
             "Impacted Tooth"
           ],
-          "predicted": [
-            "Fillings",
-            "Impacted Tooth"
-          ]
+          "predicted": []
         },
         {
           "file": "0339_jpg.rf.a01899bc5db14b320b43706ed57c67cb.jpg",
@@ -423,7 +389,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -441,9 +406,7 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0428_jpg.rf.314f2ee0551f5c46c3b5fbb7b3b4026e.jpg",
@@ -452,7 +415,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -472,19 +434,14 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0485_jpg.rf.09576812fc790cab5da2f6a5ceafe25f.jpg",
           "truth": [
             "Cavity"
           ],
-          "predicted": [
-            "Cavity",
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0507_jpg.rf.07ca548c6eb4f61c76f1629e7bc26fa4.jpg",
@@ -540,7 +497,8 @@
             "Fillings"
           ],
           "predicted": [
-            "Fillings"
+            "Fillings",
+            "Impacted Tooth"
           ]
         },
         {
@@ -569,7 +527,6 @@
             "Implant"
           ],
           "predicted": [
-            "Fillings",
             "Implant"
           ]
         },
@@ -619,7 +576,6 @@
             "Implant"
           ],
           "predicted": [
-            "Cavity",
             "Fillings",
             "Implant"
           ]
@@ -631,7 +587,6 @@
             "Impacted Tooth"
           ],
           "predicted": [
-            "Cavity",
             "Impacted Tooth"
           ]
         },
@@ -640,9 +595,7 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0747_jpg.rf.a11fa53901a855b4003f8dc5a71532c7.jpg",
@@ -660,10 +613,7 @@
             "Fillings",
             "Implant"
           ],
-          "predicted": [
-            "Fillings",
-            "Implant"
-          ]
+          "predicted": []
         },
         {
           "file": "0762_jpg.rf.65fd543f0d87cc9d38dc1968abb4d2c7.jpg",
@@ -693,7 +643,8 @@
             "Fillings"
           ],
           "predicted": [
-            "Fillings"
+            "Fillings",
+            "Implant"
           ]
         },
         {
@@ -703,8 +654,8 @@
             "Impacted Tooth"
           ],
           "predicted": [
-            "Cavity",
-            "Fillings"
+            "Fillings",
+            "Impacted Tooth"
           ]
         },
         {
@@ -715,7 +666,6 @@
           ],
           "predicted": [
             "Fillings",
-            "Impacted Tooth",
             "Implant"
           ]
         },
@@ -737,7 +687,6 @@
             "Fillings"
           ],
           "predicted": [
-            "Cavity",
             "Fillings"
           ]
         },
@@ -748,7 +697,6 @@
             "Impacted Tooth"
           ],
           "predicted": [
-            "Fillings",
             "Impacted Tooth"
           ]
         },
@@ -788,24 +736,19 @@
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Cavity",
-            "Fillings"
-          ]
+          "predicted": []
         },
         {
           "file": "0999_jpg.rf.b3bbb1292154fe7bf750bdb9e56f7cd4.jpg",
           "truth": [
             "Fillings"
           ],
-          "predicted": [
-            "Fillings"
-          ]
+          "predicted": []
         }
       ]
     },
     "A pretrained YOLO26": {
-      "checkpoint": "/content/dentra/models/dental-yolo26.pt",
+      "checkpoint": "/content/relay/models/dental-yolo26.pt",
       "sha256": "16b3f155dfeb8a8d65c4c036aa4078eadc0ef3fc148379e0bbc312f00bdf1c09",
       "classes": {
         "Fillings": {
@@ -846,7 +789,7 @@
         }
       },
       "mean_f1": 0.6201166266683508,
-      "ms_per_image": 430.9860005343132,
+      "ms_per_image": 464.3074633424681,
       "predictions": [
         {
           "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",
@@ -1639,7 +1582,7 @@
       ]
     },
     "B pretrained RT-DETR": {
-      "checkpoint": "/content/dentra/models/dental-radiography-rt-detr.pt",
+      "checkpoint": "/content/relay/models/dental-radiography-rt-detr.pt",
       "sha256": "39534c8396078f0b567efbe0909f8e7e1a22d48b38e88c9e56fd1ddb180fe566",
       "classes": {
         "Fillings": {
@@ -1680,7 +1623,7 @@
         }
       },
       "mean_f1": 0.5962370962370962,
-      "ms_per_image": 1322.3032243972677,
+      "ms_per_image": 1345.7349582739948,
       "predictions": [
         {
           "file": "0004_jpg.rf.6434bfce7667ea786e5f251dc0d8b8b1.jpg",

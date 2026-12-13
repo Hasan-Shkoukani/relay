@@ -1,8 +1,8 @@
-# Dentra trained model comparison
+# Relay trained model comparison
 
 All three models evaluated on the same 73 test images at confidence 0.4, image size 640, CPU.
 
-Dentra uses YOLO26m trained from random initialization on train only. With the close-to-pretrained stop enabled, validation image-level mean F1 selects the checkpoint. Otherwise Ultralytics validation fitness selects it. Test is used only after training. The validation target does not guarantee equivalent test performance.
+Relay uses YOLO26m trained from random initialization on train only. With the close-to-pretrained stop enabled, validation image-level mean F1 selects the checkpoint. Otherwise Ultralytics validation fitness selects it. Test is used only after training. The validation target does not guarantee equivalent test performance.
 
 Three zero-height training boxes were excluded during CSV conversion. Source files were preserved. Split checks cover exact image duplicates and shared source filename prefixes, but patient identities are unavailable.
 
@@ -10,11 +10,11 @@ Pretrained authors' exposure to these splits is unverified. Tooth-level dataset 
 
 | Model | Mean F1 | ms/image |
 |---|---:|---:|
-| Dentra YOLO26m (scratch) | 0.8641 | 441.4 |
+| Scratch-trained YOLO26m (scratch) | 0.8641 | 441.4 |
 | A pretrained YOLO26 | 0.6201 | 431.0 |
 | B pretrained RT-DETR | 0.5962 | 1322.3 |
 
-## Dentra YOLO26m (scratch)
+## Scratch-trained YOLO26m (scratch)
 
 | Class | TP | FP | FN | TN | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
