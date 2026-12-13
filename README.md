@@ -101,5 +101,5 @@ Built with Flask, Ultralytics, OpenAI, pypdfium2, python-docx, yt-dlp and youtub
 
 - Knowledge embeddings (`knowledge.json` plus `dental_knowledge.json`) are stored in a local sqlite-vec database (`knowledge.sqlite3`, git-ignored) and only rebuilt when the files change. X-ray questions also pull in the dental knowledge entries.
 - `/evaluation` shows the saved detector comparison (scratch-trained YOLO26m vs pretrained YOLO26 vs pretrained RT-DETR) from `report_eval/training/colab_results_v2/comparison.json`: accuracy, precision, recall, F1, exact match and CPU latency on 73 test images. These are image-level presence scores, not box accuracy or clinical reliability.
-- Relay itself still runs the pretrained `dental-radiography-yolo26`. The scratch-trained weights are not included.
+- Relay itself still runs the pretrained `dental-radiography-yolo26`. The scratch-trained weights are in `models/relay-yolo26.pt`; try them with `DENTAL_MODEL_PATH=models/relay-yolo26.pt`. The write-up is `docs/report/Relay-Report-Phase1-scratch.docx`.
 - `report_eval/train_compare.py` and `colab/Relay_Train_Compare.ipynb` reproduce the comparison; `report_eval/plot_comparison.py` redraws the charts in `docs/model-results/`.
